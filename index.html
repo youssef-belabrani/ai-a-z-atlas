@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A–Z of Artificial Intelligence</title>
+<meta name="description" content="Twenty-six ideas that carried a species from syllogisms to self-play. An interactive atlas of human progress in AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308080c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23d8a544' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+<header class="masthead">
+  <a class="mark" href="#top">A<span class="mark__dash">—</span>Z</a>
+  <div class="masthead__meta">
+    <span>26 entries</span>
+    <span class="dot"></span>
+    <span>350 BC — 2022</span>
+    <span class="dot"></span>
+    <span>6 eras</span>
+  </div>
+  <div class="masthead__tools">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="search" type="search" placeholder="Search an idea, a name…  /" autocomplete="off" aria-label="Search entries">
+    </label>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <p class="hero__eyebrow">An atlas of human progress</p>
+    <h1 class="hero__title">The <em>A&nbsp;to&nbsp;Z</em><br>of artificial intelligence</h1>
+    <p class="hero__deck">
+      Twenty-six ideas that carried a species from syllogisms to self-play —
+      a logic written in 350&nbsp;BC, a chat program people confided in, a GPU
+      experiment that ended a thirty-year argument.
+    </p>
+    <div class="hero__rule"></div>
+    <div class="hero__legend" id="legend" role="list" aria-label="Eras"></div>
+  </section>
+
+  <nav class="rail" aria-label="Alphabet">
+    <div class="rail__letters" id="rail"></div>
+  </nav>
+
+  <section class="filters" id="filters" aria-label="Filter by era">
+    <button class="chip is-active" data-era="all">All eras</button>
+    <!-- era chips injected -->
+  </section>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="timeline" id="timeline"></section>
+
+  <p class="empty" id="empty" hidden>Nothing matches that. Try a letter, a name, or “winter”.</p>
+
+  <footer class="colophon">
+    <p class="colophon__big">A is for Aristotle. Z is for zero human games.</p>
+    <p class="colophon__small">
+      Built as a single-page atlas — no framework, no build step, no tracking.
+      Years mark when an idea entered the world, not when it won. Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to close.
+    </p>
+  </footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal__scrim" data-close></div>
+  <article class="modal__card" tabindex="-1">
+    <button class="modal__close" data-close aria-label="Close">×</button>
+    <div class="modal__letter" id="modalLetter">A</div>
+    <p class="modal__year" id="modalYear">350 BC</p>
+    <h2 class="modal__title" id="modalTitle">—</h2>
+    <p class="modal__people" id="modalPeople"></p>
+    <div class="modal__body">
+      <p id="modalSummary"></p>
+      <p class="modal__zh" id="modalZh" lang="zh-Hans"></p>
+    </div>
+    <p class="modal__impact" id="modalImpact"></p>
+  </article>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
